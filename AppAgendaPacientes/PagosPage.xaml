@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppAgendaPacientes.PagosPage"
+             Title="Pagos">
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Fila 0: Todo lo que va arriba (Título y Buscador) -->
+        <VerticalStackLayout Grid.Row="0" Spacing="15" Padding="10">
+            <Label 
+            Text="Registro de Pagos"
+            FontSize="32"
+            FontAttributes="Bold"
+            HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10" >
+                <Entry
+                Grid.Column="0"
+                Placeholder="Nombre del Paciente"
+                FontSize="14"/>
+
+                <Button
+                Grid.Column="1"
+                Text="Buscar"
+                FontSize="14"/>
+
+                <Button
+                Grid.Column="2"
+                Text="Agregar"
+                Clicked="btnAgregar_Clicked"
+                FontSize="14"
+                TextColor="Black" 
+                BackgroundColor="LightGray"/>
+                <!-- TextColor asegura que se lea bien sobre gris -->
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- Fila 1: La lista ocupa TODO el espacio restante y el scroll funciona perfecto -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding ListaPagos}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10,5" Padding="15" BorderColor="LightGray" CornerRadius="10">
+                        
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="4">
+
+                            <!-- Fila 0: Nombre y Estado -->
+                            <Label Text="{Binding NombrePaciente}" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               Grid.Column="0" Grid.Row="0"
+                               LineBreakMode="TailTruncation"/>
+                            <!-- Si el nombre es largo, pone "..." y no rompe el diseño -->
+
+                            <Label Text="{Binding EstadoPago}"
+                               FontSize="14" 
+                               FontAttributes="Italic"
+                               HorizontalOptions="End"
+                               Grid.Column="1" Grid.Row="0"/>
+
+                            <!-- Fila 1: Fecha y Monto -->
+                            <Label Text="{Binding FechaTexto}" 
+                               FontSize="13" 
+                               TextColor="Gray"
+                               Grid.Column="0" Grid.Row="1"/>
+
+                            <Label Text="{Binding MontoTexto}" 
+                               FontSize="15" 
+                               FontAttributes="Bold"
+                               TextColor="Green"
+                               HorizontalOptions="End"
+                               Grid.Column="1" Grid.Row="1"/>
+
+                            <!-- Fila 2: Concepto (Abarca las dos columnas por si es largo) -->
+                            <Label Text="{Binding Concepto}" 
+                               FontSize="14" 
+                               Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2"
+                               Margin="0,5,0,0"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppAgendaPacientes.AgregarPagoPage"
+             Title="Agregar Pago">
+
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Label
+                Text="Nuevo Pago"
+                FontSize="32"
+                HorizontalOptions="Center"
+                FontAttributes="Bold"/>
+
+            <Label Text="Paciente"/>
+
+            <Picker
+                x:Name="pkPaciente"
+                Title="Seleccione un paciente"/>
+
+            <Label Text="Monto"/>
+
+            <Entry
+                x:Name="entryMonto"
+                Placeholder="Ingrese el monto"
+                Keyboard="Numeric"/>
+
+            <Label Text="Concepto"/>
+
+            <Entry
+                x:Name="entryConcepto"
+                Placeholder="Ej. Limpieza, Extracción..."/>
+
+            <Label Text="Fecha"/>
+
+            <DatePicker
+                x:Name="pickerFecha"/>
+
+            <HorizontalStackLayout
+                Spacing="10"
+                VerticalOptions="Center">
+
+                <Label
+                    Text="¿Pagado?"
+                    VerticalOptions="Center"/>
+
+                <Switch
+                    x:Name="swPagado"/>
+            </HorizontalStackLayout>
+
+            <Button
+                x:Name="btnGuardar"
+                Text="Guardar"
+                Clicked="OnGuardarClicked"
+                BackgroundColor="LightGray"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
