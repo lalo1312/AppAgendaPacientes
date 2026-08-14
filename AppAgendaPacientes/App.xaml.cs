@@ -53,6 +53,8 @@ namespace AppAgendaPacientes
         public void insertarprueba()
         {
             con.comando("insert into Pacientes (Nombre,Numero,Edad) values ('John Doe', '123456789', 30)");
+            con.comando("insert into Pacientes (Nombre,Numero,Edad) values ('Alicia', '125556789', 22)");
+            con.comando("insert into Pacientes (Nombre,Numero,Edad) values ('Alicia valenzuela', '125556789', 22)");
         }
         protected override Window CreateWindow(IActivationState? activationState)
         {

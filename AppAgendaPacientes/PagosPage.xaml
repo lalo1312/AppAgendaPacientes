@@ -15,13 +15,16 @@
 
             <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="10" >
                 <Entry
+                x:Name="entryBuscar"
                 Grid.Column="0"
+                TextChanged="onEntryBuscar_TextChanged"
                 Placeholder="Nombre del Paciente"
                 FontSize="14"/>
 
                 <Button
                 Grid.Column="1"
                 Text="Buscar"
+                Clicked="btnBuscar_Clicked"
                 FontSize="14"/>
 
                 <Button
@@ -36,7 +39,7 @@
         </VerticalStackLayout>
 
         <!-- Fila 1: La lista ocupa TODO el espacio restante y el scroll funciona perfecto -->
-        <CollectionView Grid.Row="1" ItemsSource="{Binding ListaPagos}">
+        <CollectionView Grid.Row="1" ItemsSource="{Binding ListaPagos}" SelectionChanged="seleccionarPago" SelectionMode="Single" >
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame Margin="10,5" Padding="15" BorderColor="LightGray" CornerRadius="10">
