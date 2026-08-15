@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="AppAgendaPacientes.PagosPage"
              Title="Pagos">
-    <Grid RowDefinitions="Auto, *">
+    <Grid RowDefinitions="Auto,Auto,*">
 
         <!-- Fila 0: Todo lo que va arriba (Título y Buscador) -->
         <VerticalStackLayout Grid.Row="0" Spacing="15" Padding="10">
@@ -38,8 +38,57 @@
             </Grid>
         </VerticalStackLayout>
 
+        <!-- FILA 1: FECHA + TOTAL -->
+        <Grid Grid.Row="1"
+          Padding="10,0,10,15"
+          ColumnDefinitions="*, Auto"
+          ColumnSpacing="15">
+
+            <!-- Selector de fecha -->
+            <VerticalStackLayout Grid.Column="0"
+                             Spacing="3">
+
+                <Label
+                Text="Consultar fecha"
+                FontSize="13"
+                TextColor="Gray"/>
+
+                <DatePicker
+                x:Name="datePickerTotal"
+                Format="dd/MM/yyyy"
+                DateSelected="datePickerTotal_DateSelected"
+                HorizontalOptions="Start"/>
+            </VerticalStackLayout>
+
+            <!-- Total -->
+            <Border Grid.Column="1"
+                Padding="15,8"
+                StrokeShape="RoundRectangle 10"
+                BackgroundColor="LightGreen">
+
+                <VerticalStackLayout Spacing="2">
+
+                    <Label
+                    Text="TOTAL DEL DÍA"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"/>
+
+                    <Label
+                    x:Name="lblTotalDia"
+                    Text="$0.00"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </Grid>
+
         <!-- Fila 1: La lista ocupa TODO el espacio restante y el scroll funciona perfecto -->
-        <CollectionView Grid.Row="1" ItemsSource="{Binding ListaPagos}" SelectionChanged="seleccionarPago" SelectionMode="Single" >
+        <CollectionView Grid.Row="2" ItemsSource="{Binding ListaPagos}" SelectionChanged="seleccionarPago" SelectionMode="Single" >
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame Margin="10,5" Padding="15" BorderColor="LightGray" CornerRadius="10">

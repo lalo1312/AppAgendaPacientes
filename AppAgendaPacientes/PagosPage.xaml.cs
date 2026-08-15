@@ -13,11 +13,11 @@ public partial class PagosPage : ContentPage
     public PagosPage()
 	{
 		InitializeComponent();
+        datePickerTotal.Date = DateTime.Today;
         ruta = Path.Combine(FileSystem.AppDataDirectory, "Agenda.db");
         ListaPagos = new ObservableCollection<PagoVista>();
         con = new Conexion($"Data Source={ruta}");
         BindingContext = this;
-        CargarPagos();
         //probarconsulta();
     }
 
@@ -25,6 +25,7 @@ public partial class PagosPage : ContentPage
     {
         base.OnAppearing();
 
+        lblTotalDia.Text = "$0.00";
         ListaPagos.Clear();
         CargarPagos();
     }
@@ -66,7 +67,15 @@ public partial class PagosPage : ContentPage
         }
     }
 
+    public void datePickerTotal_DateSelected(object sender, DateChangedEventArgs e) 
+    {
 
+        DateTime fechaSeleccionada = (DateTime)datePickerTotal.Date;
+
+        ListaPagos.Clear();
+        ActualizarTotalDia(fechaSeleccionada);
+        CargarPagosPorFecha(fechaSeleccionada);
+    }
     public  void btnBuscar_Clicked(object sender, EventArgs e)
     {
         string buscado = entryBuscar.Text?.Trim() ?? string.Empty;
@@ -130,6 +139,58 @@ public partial class PagosPage : ContentPage
                 reader.Close();
             }
         }
+
+
+    public void ActualizarTotalDia(DateTime fechaSeleccionada) 
+    {
+        string fecha = fechaSeleccionada.ToString("yyyy-MM-dd");
+
+        string query = $@"
+        SELECT COALESCE(SUM(Monto), 0)
+        FROM Pagos
+        WHERE DATE(Fecha) = '{fecha}' and EstadoPago = 1";
+
+        using var reader = con.consulta(query);
+
+        if (reader.Read())
+        {
+            double total = reader.GetDouble(0);
+
+            lblTotalDia.Text = $"${total:F2}";
+        }
+    }
+    public void CargarPagosPorFecha(DateTime fecha)
+    {
+        string fechaFormateada = fecha.ToString("yyyy-MM-dd");
+        string query = $@"
+            SELECT P.Id,
+                   P.PacienteId,
+                   Pa.Nombre,
+                   P.Monto,
+                   P.Concepto,
+                   P.Fecha,
+                   P.EstadoPago
+            FROM Pagos P
+            INNER JOIN Pacientes Pa ON P.PacienteId = Pa.Id
+            WHERE DATE(P.Fecha) = '{fechaFormateada}'";
+        SqliteDataReader reader = con.consulta(query);
+        if (reader != null)
+        {
+            while (reader.Read())
+            {
+                PagoVista pago = new PagoVista();
+                pago.IdPago = reader.GetInt32(0);
+                pago.PacienteId = reader.GetInt32(1);
+                pago.NombrePaciente = reader.GetString(2);
+                pago.Monto = reader.GetInt32(3);
+                pago.Concepto = reader.GetString(4);
+                pago.Fecha = DateTime.Parse(reader.GetString(5));
+                pago.Pagado = reader.GetInt32(6) == 1;
+                ListaPagos.Add(pago);
+            }
+            reader.Close();
+        }
+    }
 
 
     private async void btnAgregar_Clicked(object sender, EventArgs e)
